@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de Inclusión · 3 de diciembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--ink:#1E1B4B;--teal:#0F766E;--sun:#FFC72C;--coral:#C2410C;--sky:#E6ECF8;--bg:#F5F7FB;--card:#fff;--ok:#0F766E;--bad:#B91C1C;--fs:18px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:.6rem 1rem}
+header b{font-size:.95rem}
+.hud{display:flex;gap:.5rem;align-items:center;font-size:.9rem}
+.chip{background:rgba(255,255,255,.14);padding:.2rem .65rem;border-radius:99px;white-space:nowrap}
+.chip.pts{background:var(--sun);color:var(--ink);font-weight:700}
+.tool{background:transparent;border:2px solid #fff;color:#fff;border-radius:8px;padding:.1rem .55rem;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1{font-size:2.1rem;line-height:1.12;margin:.4rem 0 .6rem}
+h2{font-size:1.45rem;line-height:1.2;margin:.2rem 0 .8rem}
+p{margin:.4rem 0 .9rem;max-width:62ch}
+.stripe{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:1rem 0}
+.stripe i{flex:1}
+.card{background:var(--card);border-radius:14px;padding:1.1rem 1.2rem;margin:.8rem 0;border-left:7px solid var(--teal)}
+.card h3{margin:0 0 .25rem;font-size:1.08rem}
+.card p{margin:.2rem 0}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:.8rem 1.4rem;font-weight:700;margin:.5rem .5rem .5rem 0}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{width:100%;font:inherit;padding:.75rem;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+label{font-weight:700;display:block;margin:.8rem 0 .3rem}
+.path{display:flex;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
+.path li{flex:1;padding:.4rem .5rem;border-radius:8px;background:var(--sky);font-size:.78rem;line-height:1.2;text-align:center}
+.path li.on{background:var(--ink);color:#fff;font-weight:700}
+.path li.done{background:var(--teal);color:#fff}
+.types{display:grid;gap:.5rem;margin:.6rem 0}
+.type{background:#fff;border:2px solid var(--sky);border-radius:12px;text-align:left;padding:.7rem .9rem;width:100%}
+.type b{display:flex;justify-content:space-between;gap:.5rem}
+.type .more{display:none;margin-top:.4rem;font-size:.95rem}
+.type[aria-expanded=true]{border-color:var(--ink)}
+.type[aria-expanded=true] .more{display:block}
+.opts{display:grid;gap:.6rem;margin:1rem 0}
+.opt{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.85rem 1rem;text-align:left}
+.opt:hover:not(:disabled){background:var(--sky)}
+.opt.right{background:#D1F0EA;border-color:var(--ok)}
+.opt.wrong{background:#FBE0E0;border-color:var(--bad)}
+.fb{border-radius:12px;padding:.8rem 1rem;margin:.8rem 0;background:var(--sky)}
+.fb.good{background:#D1F0EA}
+.fb.bad{background:#FBE9D9}
+.meter{height:10px;background:var(--sky);border-radius:6px;overflow:hidden;margin:0 0 1rem}
+.meter div{height:100%;background:var(--teal);transition:width .4s}
+.cert{background:#fff;border:6px double var(--ink);border-radius:6px;padding:1.4rem 1rem;text-align:center;margin:1rem 0}
+.cert .nm{font-size:1.8rem;font-weight:700;margin:.4rem 0;overflow-wrap:anywhere}
+.cert small{display:block;opacity:.8}
+.big{font-size:2.4rem;font-weight:700;color:var(--teal);line-height:1}
+.badge{display:inline-block;font-size:2.6rem}
+.tag{display:inline-block;background:var(--sky);border-radius:6px;padding:.1rem .55rem;margin:.15rem .2rem .15rem 0;font-size:.85rem;font-weight:700}
+footer{max-width:720px;margin:0 auto;padding:0 1rem 2rem;font-size:.8rem;opacity:.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header,.btn,footer,.path,.meter{display:none}body{background:#fff}}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+</style>
+</head>
+<body>
+<header>
+  <b>Ruta de Inclusión</b>
+  <div class="hud">
+    <span class="chip" id="streak" hidden></span>
+    <span class="chip pts" id="pts" aria-live="polite">0 pts</span>
+    <button class="tool" id="zoom" aria-label="Cambiar tamaño de texto" title="Tamaño de texto">A+</button>
+  </div>
+</header>
+<main id="app"></main>
+<footer>Marco normativo: Ley 1346 de 2009, Ley 1618 de 2013, Ley 361 de 1997 y Ley 1996 de 2019. Contenido educativo; ante un caso concreto, consulta a Talento Humano y a la persona involucrada.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ====== CONFIGURA AQUÍ ====== */
+const ORG = "";                            // Opcional: razón social precargada (si queda vacío, cada persona la escribe)
+const AREA = "Gestión Humana";             // Área que firma el certificado
+const PASS = 6;                            // Aciertos mínimos para certificarse (de 8)
+/* ============================ */
+
+const MODS = [
+ {t:"Qué es",e:"🧭",learn:[
+  ["Una interacción, no una etiqueta","La Convención de la ONU (Ley 1346 de 2009) entiende la discapacidad como el resultado de la interacción entre una persona con deficiencias físicas, mentales, intelectuales o sensoriales a largo plazo y las barreras del entorno."],
+  ["Barreras que sí podemos mover","Físicas (escaleras sin rampa), comunicativas (videos sin subtítulos) y actitudinales (prejuicios, lástima, subestimar). Cuando la barrera cae, la participación aumenta."],
+  ["Por qué el 3 de diciembre","Desde 1992 la ONU dedica este día a promover los derechos, la dignidad y la plena participación de las personas con discapacidad en la vida social, laboral y política."]]},
+ {t:"Tipos",e:"🎨",learn:null,types:[
+  ["Física","Dificultades de movilidad, fuerza o coordinación. Mantén rutas despejadas, no toques ni muevas sus ayudas técnicas (silla, bastón) sin permiso y ubícate a su altura al conversar."],
+  ["Auditiva","Sordera o hipoacusia. Muchas personas sordas usan Lengua de Señas Colombiana (LSC). Habla de frente, no te cubras la boca, usa subtítulos y escribe si es útil."],
+  ["Visual","Ceguera o baja visión. Preséntate por tu nombre, describe el entorno, avisa antes de tocar o guiar y comparte documentos digitales accesibles."],
+  ["Sordoceguera","Combinación de limitación visual y auditiva. Suele requerir guía intérprete y comunicación táctil acordada con la persona."],
+  ["Intelectual","Diferencias en el razonamiento y en habilidades adaptativas. Usa lenguaje claro, ejemplos, instrucciones por pasos y dale tiempo. Trátala como adulta, sin infantilizar."],
+  ["Psicosocial","Condiciones de salud mental que, al encontrar barreras sociales, limitan la participación. Evita el estigma, ofrece trato respetuoso y flexibilidad razonable."],
+  ["Múltiple","Dos o más discapacidades a la vez. Pregunta cómo prefiere comunicarse y qué apoyos necesita."]]},
+ {t:"Ajustes",e:"🛠️",learn:[
+  ["Qué es un ajuste razonable","Modificación o adaptación necesaria y adecuada del entorno físico, de la comunicación o de las tareas, según las necesidades de la persona, que no imponga una carga desproporcionada o indebida (Ley 1618 de 2013)."],
+  ["Regla de oro: pregunta, no supongas","Di “¿Cómo prefieres que lo hagamos?” o “¿Necesitas algún apoyo?”. La persona conoce mejor que nadie lo que le funciona; ofrece, no impongas."],
+  ["Ejemplos cotidianos","Reuniones en espacios accesibles, subtítulos e intérprete de LSC, documentos en formato digital accesible, horarios flexibles, instrucciones por escrito y tiempos adicionales."]],tags:["Ley 1346/2009","Ley 1618/2013","Ley 361/1997","Ley 1996/2019"]}
+];
+
+const QS = [
+ {m:0,q:"Según la Convención de la ONU, la discapacidad surge cuando…",a:"Una persona con una deficiencia a largo plazo encuentra barreras que limitan su participación en igualdad de condiciones",o:["Una persona tiene una enfermedad que debe curarse","Una persona no puede estudiar ni trabajar","Hay una condición visible en el cuerpo"],e:"La discapacidad no está solo en la persona: surge al interactuar con barreras. Por eso podemos reducirla cambiando el entorno."},
+ {m:0,q:"¿Cómo nos referimos con respeto a una persona en esta situación?",a:"Persona con discapacidad",o:["Discapacitado","Inválido","Pobrecito, que sufre de…"],e:"El lenguaje que pone primero a la persona, no a la condición, es el recomendado en Colombia."},
+ {m:1,q:"Una persona con trastorno bipolar o depresión mayor que enfrenta barreras sociales puede tener discapacidad…",a:"Psicosocial",o:["Intelectual","Física","Auditiva"],e:"La discapacidad psicosocial se relaciona con condiciones de salud mental y con el estigma o las barreras del entorno."},
+ {m:1,q:"¿Todas las discapacidades se notan a simple vista?",a:"No: muchas son invisibles, así que no asumimos nada",o:["Sí, siempre se ven","Solo las físicas se reconocen","Solo cuentan si hay un carné"],e:"Condiciones psicosociales, sensoriales o crónicas pueden no ser visibles. Pregunta con respeto, sin interrogar ni dudar."},
+ {m:2,q:"Un ajuste razonable es…",a:"Una adaptación necesaria del entorno, la comunicación o las tareas, que no impone una carga desproporcionada",o:["Un favor especial que depende de la buena voluntad","Un trato preferente sin ningún criterio","Una exoneración de las funciones del cargo"],e:"Es un derecho: garantiza igualdad de condiciones. No elimina las funciones esenciales; cambia la forma de lograrlas."},
+ {m:2,q:"Una colega usa silla de ruedas y la reunión es en un piso sin ascensor. Lo adecuado es…",a:"Trasladar la reunión a un espacio accesible",o:["Cargarla por las escaleras","Hacer la reunión sin ella","Que se conecte aparte sin preguntarle"],e:"El cambio se hace en el entorno, no en la persona. Cargarla vulnera su dignidad y seguridad."},
+ {m:2,q:"Una colega sorda participa en una reunión virtual. ¿Qué ajuste aplica?",a:"Activar subtítulos y, si lo requiere, intérprete de LSC; hablar de frente y por turnos",o:["Hablar más fuerte","Enviarle un resumen al final","Pedir a otra persona que le “traduzca” sin consultarle"],e:"Consulta qué apoyo prefiere. Hablar fuerte no ayuda; los turnos y el acceso visual sí."},
+ {m:2,q:"Llega a la oficina una persona ciega con su acompañante. ¿A quién me dirijo?",a:"Directamente a ella; si quiere apoyo, nos lo dirá",o:["Al acompañante, que conoce mejor sus necesidades","A quien tenga el cargo más alto","A nadie hasta que alguien lo pida"],e:"Siempre se habla con la persona. Preséntate, pregunta si desea apoyo y ofrece tu brazo solo si lo acepta."}
+];
+
+const $=s=>document.querySelector(s), app=$("#app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COLORS=["#1E1B4B","#0F766E","#FFC72C","#C2410C","#7C3AED","#0284C7","#BE185D"];
+let S;
+function reset(name,org){S={name:name||"",org:org===undefined?ORG:org,step:"home",m:0,qi:0,pts:0,streak:0,ok:0,opts:[],ans:null,code:""}}
+function hud(){$("#pts").textContent=S.pts+" pts";const s=$("#streak");s.hidden=S.streak<2;s.textContent="🔥 Racha x"+S.streak}
+function path(){return '<ol class="path" aria-label="Progreso">'+MODS.map((m,i)=>'<li class="'+(i<S.m||S.step==="result"?"done":i===S.m?"on":"")+'">'+m.e+"<br>"+m.t+"</li>").join("")+"</ol>"}
+function qsOf(m){return QS.filter(q=>q.m===m)}
+
+function render(){
+ hud();
+ if(S.step==="home") return home();
+ if(S.step==="learn") return learn();
+ if(S.step==="quiz") return quiz();
+ result();
+ app.focus&&window.scrollTo({top:0,behavior:"smooth"});
+}
+function home(){
+ app.innerHTML='<p class="chip" style="background:var(--sky);display:inline-block">3 de diciembre · Día Internacional de las Personas con Discapacidad</p>'+
+ '<h1>Ruta de Inclusión: 8 retos, 5 minutos</h1>'+
+ '<div class="stripe" aria-hidden="true">'+COLORS.map(c=>'<i style="background:'+c+'"></i>').join("")+"</div>"+
+ "<p>Recorre 3 estaciones: <b>qué es</b> la discapacidad, sus <b>tipos</b> y cómo aplicar <b>ajustes razonables</b> en Colombia. Suma puntos, mantén tu racha y obtén tu certificado en PDF.</p>"+
+ '<label for="nm">Tu nombre completo (aparecerá en el certificado)</label><input type="text" id="nm" autocomplete="name" maxlength="60" placeholder="Ej.: Ana María Rojas">'+
+ '<label for="org">Razón social de tu empresa o entidad (aparecerá en el certificado)</label><input type="text" id="org" autocomplete="organization" maxlength="80" placeholder="Ej.: Servicios Integrales S.A.S.">'+
+ '<button class="btn sun" id="go">Comenzar la ruta</button><p style="font-size:.85rem">Necesitas '+PASS+" de 8 aciertos para certificarte.</p>";
+ const nm=$("#nm"),og=$("#org");nm.value=S.name;og.value=S.org;
+ $("#go").onclick=()=>{
+  const v=nm.value.trim(),o=og.value.trim();
+  [nm,og].forEach(x=>x.style.borderColor="");
+  if(v.length<3){nm.focus();nm.style.borderColor="#B91C1C";nm.placeholder="Escribe tu nombre para continuar";return}
+  if(o.length<2){og.focus();og.style.borderColor="#B91C1C";og.placeholder="Escribe la razón social para continuar";return}
+  S.name=v;S.org=o;S.step="learn";render()};
+ [nm,og].forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")$("#go").click()});
+}
+function learn(){
+ const m=MODS[S.m];let body="";
+ if(m.types){
+  body='<p>Según la Ley 1618 de 2013 y el registro oficial colombiano se reconocen estas categorías. Toca cada una para ver cómo interactuar.</p><div class="types">'+
+  m.types.map((t,i)=>'<button class="type" aria-expanded="false" data-i="'+i+'"><b><span><span style="color:'+COLORS[i]+'">●</span> '+t[0]+'</span><span aria-hidden="true">+</span></b><span class="more">'+t[1]+"</span></button>").join("")+"</div>";
+ }else{
+  body=m.learn.map(c=>'<div class="card"><h3>'+c[0]+"</h3><p>"+c[1]+"</p></div>").join("");
+  if(m.tags)body+="<p>"+m.tags.map(t=>'<span class="tag">'+t+"</span>").join("")+"</p>";
+ }
+ app.innerHTML=path()+"<h2>Estación "+(S.m+1)+": "+m.t+"</h2>"+body+'<button class="btn sun" id="next">Listo, a los retos</button>';
+ app.querySelectorAll(".type").forEach(b=>b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);b.querySelector("b span:last-child").textContent=o?"+":"–"});
+ $("#next").onclick=()=>{S.step="quiz";S.qi=0;S.ans=null;prep();render()};
+}
+function prep(){const q=qsOf(S.m)[S.qi];S.opts=shuffle([q.a].concat(q.o))}
+function quiz(){
+ const list=qsOf(S.m),q=list[S.qi],total=QS.length,done=QS.indexOf(q);
+ let h=path()+'<div class="meter" aria-hidden="true"><div style="width:'+(done/total*100)+'%"></div></div>'+
+ '<p style="font-size:.85rem;margin:0">Reto '+(done+1)+" de "+total+"</p><h2>"+esc(q.q)+'</h2><div class="opts" role="group">';
+ S.opts.forEach((o,i)=>{let c="opt";if(S.ans!==null){if(o===q.a)c+=" right";else if(i===S.ans)c+=" wrong"}
+  h+='<button class="'+c+'" data-i="'+i+'"'+(S.ans!==null?" disabled":"")+">"+esc(o)+"</button>"});
+ h+="</div>";
+ if(S.ans!==null){const good=S.opts[S.ans]===q.a;
+  h+='<div class="fb pop '+(good?"good":"bad")+'" role="status"><b>'+(good?"¡Correcto! +"+S.gain+" pts":"Casi. La respuesta correcta está marcada.")+"</b><p>"+q.e+'</p></div><button class="btn" id="nx">'+(S.qi<list.length-1||S.m<2?"Continuar":"Ver mi resultado")+"</button>";}
+ app.innerHTML=h;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  S.ans=+b.dataset.i;const good=S.opts[S.ans]===q.a;
+  if(good){S.streak++;S.ok++;S.gain=100+(S.streak>1?(S.streak-1)*20:0);S.pts+=S.gain}else{S.streak=0;S.gain=0}
+  render();const n=$("#nx");n&&n.focus()});
+ const nx=$("#nx");
+ if(nx)nx.onclick=()=>{
+  if(S.qi<list.length-1){S.qi++;S.ans=null;prep()}
+  else if(S.m<2){S.m++;S.step="learn"}
+  else{S.step="result";S.code="DID-"+Date.now().toString(36).toUpperCase().slice(-6)}
+  render();window.scrollTo({top:0})};
+}
+function result(){
+ const win=S.ok>=PASS,date=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
+ let h=path()+'<div class="pop"><span class="badge" aria-hidden="true">'+(win?"🏅":"💪")+"</span>"+
+ "<h2>"+(win?"¡Lo lograste, "+esc(S.name.split(" ")[0])+"!":"Estás muy cerca")+'</h2><p><span class="big">'+S.ok+"/8</span> aciertos · "+S.pts+" puntos</p></div>";
+ if(win){
+  h+='<div class="cert"><small style="font-weight:700;text-transform:uppercase">'+esc(S.org)+'</small><b>CERTIFICADO DE PARTICIPACIÓN</b><small>Se otorga a</small><div class="nm" id="cn"></div>'+
+  "<small>por completar «Ruta de Inclusión» en conmemoración del Día Internacional de las Personas con Discapacidad</small><small>"+date+" · Código "+S.code+"</small></div>"+
+  '<button class="btn sun" id="pdf">Descargar certificado PDF</button><button class="btn ghost" id="again">Jugar de nuevo</button><p id="msg" role="status" style="font-size:.85rem"></p>'+
+  "<p><b>Compromiso:</b> esta semana, elige una barrera de tu entorno de trabajo (física, comunicativa o actitudinal) y propón un ajuste a tu líder.</p>";
+ }else{
+  h+="<p>Necesitas "+PASS+" aciertos para certificarte. Repasa las estaciones e inténtalo de nuevo: ¡cada intento fortalece lo aprendido!</p>"+
+  '<button class="btn sun" id="again">Reintentar la ruta</button>';
+ }
+ app.innerHTML=h;
+ if(win)$("#cn").textContent=S.name;
+ $("#again").onclick=()=>{reset(S.name,S.org);S.step="learn";render();window.scrollTo({top:0})};
+ if(win)$("#pdf").onclick=()=>makePDF(date);
+}
+function makePDF(date){
+ const msg=$("#msg");
+ if(!window.jspdf){msg.textContent="No se pudo cargar el generador de PDF (requiere internet). Usa Ctrl+P / Imprimir y elige «Guardar como PDF».";return}
+ const d=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=297,cx=W/2;
+ d.setFillColor(250,250,247);d.rect(0,0,W,210,"F");
+ d.setDrawColor(30,27,75);d.setLineWidth(2.4);d.rect(8,8,281,194);
+ d.setDrawColor(255,199,44);d.setLineWidth(.9);d.rect(12,12,273,186);
+ const cols=[[30,27,75],[15,118,110],[255,199,44],[194,65,12],[124,58,237],[2,132,199],[190,24,93]],bw=150/7;
+ cols.forEach((c,i)=>{d.setFillColor(c[0],c[1],c[2]);d.rect(cx-75+i*bw,20,bw,4,"F")});
+ d.setTextColor(30,27,75);d.setFont("helvetica","bold");let of=13;d.setFontSize(of);const org=S.org.toUpperCase();
+ while(d.getTextWidth(org)>250&&of>8){of-=1;d.setFontSize(of)}
+ d.text(org,cx,38,{align:"center"});
+ d.setFontSize(30);d.text("CERTIFICADO DE PARTICIPACIÓN",cx,56,{align:"center"});
+ d.setFont("helvetica","normal");d.setFontSize(14);d.text("Se otorga con reconocimiento a",cx,74,{align:"center"});
+ let fs=40;d.setFont("times","bolditalic");d.setFontSize(fs);
+ while(d.getTextWidth(S.name)>240&&fs>16){fs-=2;d.setFontSize(fs)}
+ d.text(S.name,cx,94,{align:"center"});
+ d.setDrawColor(15,118,110);d.setLineWidth(.6);d.line(cx-95,99,cx+95,99);
+ d.setFont("helvetica","normal");d.setFontSize(13);
+ const t=d.splitTextToSize("por completar la experiencia «Ruta de Inclusión» en conmemoración del Día Internacional de las Personas con Discapacidad (3 de diciembre de 2026), abordando qué es la discapacidad, sus tipos y los ajustes razonables para una interacción respetuosa e incluyente en Colombia.",200);
+ d.text(t,cx,113,{align:"center",lineHeightFactor:1.5});
+ d.setFont("helvetica","bold");d.setFontSize(12);d.text("Resultado: "+S.ok+" de 8 aciertos  ·  "+S.pts+" puntos",cx,146,{align:"center"});
+ d.setDrawColor(30,27,75);d.setLineWidth(.4);d.line(cx-45,176,cx+45,176);
+ d.setFont("helvetica","normal");d.setFontSize(11);d.text(AREA,cx,182,{align:"center"});
+ d.setFontSize(9);d.text("Expedido el "+date+"  ·  Código de verificación "+S.code,cx,192,{align:"center"});
+ d.save("Certificado_Inclusion_"+S.name.replace(/[^\wÀ-ÿ]+/g,"_")+".pdf");
+ msg.textContent="Certificado generado. Revisa tu carpeta de descargas.";
+}
+let z=0;$("#zoom").onclick=()=>{z=(z+1)%3;document.documentElement.style.setProperty("--fs",[18,21,24][z]+"px")};
+reset();render();
+</script>
+</body>
+</html>
